@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandieCraft - Toko Handcraft Lucu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">🎨</span>
+                <span class="logo-text">HandieCraft</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Beranda</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>✨ Handmade with Love</span>
+                </div>
+                <h1 class="hero-title">
+                    Temukan Keajaiban
+                    <span class="highlight">Handcraft</span>
+                    yang Lucu!
+                </h1>
+                <p class="hero-description">
+                    Koleksi kerajinan tangan unik dan cute yang dibuat dengan penuh cinta. 
+                    Setiap produk adalah karya seni yang spesial!
+                </p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">
+                        <span>Jelajahi Produk</span>
+                        <span class="btn-icon">🌸</span>
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <span>Tentang Kami</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Produk</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Pelanggan</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">⭐ 4.9</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-container">
+                    <div class="floating-shape shape-1">🧶</div>
+                    <div class="floating-shape shape-2">🎀</div>
+                    <div class="floating-shape shape-3">✨</div>
+                    <div class="floating-shape shape-4">🌸</div>
+                    <div class="main-image">
+                        <div class="image-placeholder">
+                            <span class="placeholder-icon">🎨</span>
+                            <span class="placeholder-text">Handcraft Collection</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 120L60 110C120 100 240 80 360 70C480 60 600 60 720 65C840 70 960 80 1080 85C1200 90 1320 90 1380 90L1440 90V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#FFF5F7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🎯 Kategori</span>
+                <h2 class="section-title">Pilih Kategori Favoritmu</h2>
+                <p class="section-subtitle">Temukan berbagai jenis handcraft yang lucu dan unik</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterProducts('all')">
+                    <div class="category-icon">🎨</div>
+                    <h3>Semua</h3>
+                    <p>Lihat semua produk</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('crochet')">
+                    <div class="category-icon">🧶</div>
+                    <h3>Crochet</h3>
+                    <p>Rajutan lucu & cute</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('clay')">
+                    <div class="category-icon">🏺</div>
+                    <h3>Clay Art</h3>
+                    <p>Kerajinan tanah liat</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('accessories')">
+                    <div class="category-icon">🎀</div>
+                    <h3>Aksesoris</h3>
+                    <p>Perhiasan handmade</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('home')">
+                    <div class="category-icon">🏠</div>
+                    <h3>Home Decor</h3>
+                    <p>Dekorasi rumah</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('plush')">
+                    <div class="category-icon">🧸</div>
+                    <h3>Plush Toys</h3>
+                    <p>Boneka handmade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">🛍️ Produk</span>
+                <h2 class="section-title">Produk Handcraft Terbaru</h2>
+                <p class="section-subtitle">Koleksi kerajinan tangan pilihan yang paling diminati</p>
+            </div>
+            <div class="products-filter">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="crochet">Crochet</button>
+                <button class="filter-btn" data-filter="clay">Clay Art</button>
+                <button class="filter-btn" data-filter="accessories">Aksesoris</button>
+                <button class="filter-btn" data-filter="home">Home Decor</button>
+                <button class="filter-btn" data-filter="plush">Plush Toys</button>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💝</div>
+                    <h3>100% Handmade</h3>
+                    <p>Setiap produk dibuat dengan tangan dan penuh cinta oleh pengrajin terbaik</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Pengiriman Aman</h3>
+                    <p>Dikemas dengan hati-hati dan dikirim dengan aman ke seluruh Indonesia</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>Kualitas Terbaik</h3>
+                    <p>Menggunakan bahan berkualitas tinggi untuk hasil yang sempurna</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Packaging Cute</h3>
+                    <p>Setiap pesanan dikemas dengan packaging yang lucu dan menarik</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="about-image-main">
+                        <div class="image-placeholder large">
+                            <span class="placeholder-icon">💕</span>
+                        </div>
+                    </div>
+                    <div class="floating-badge badge-1">
+                        <span>🌟</span>
+                        <span>Since 2020</span>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <span>💯</span>
+                        <span>Original</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="section-badge">💝 Tentang Kami</span>
+                    <h2 class="section-title">Cerita Dibalik HandieCraft</h2>
+                    <p>
+                        HandieCraft lahir dari passion kami terhadap kerajinan tangan yang unik dan lucu. 
+                        Kami percaya bahwa setiap produk handmade memiliki cerita dan keunikan tersendiri.
+                    </p>
+                    <p>
+                        Dengan dukungan para pengrajin lokal berbakat, kami menghadirkan koleksi handcraft 
+                        yang tidak hanya lucu tapi juga berkualitas tinggi. Setiap produk dibuat dengan 
+                        penuh perhatian dan cinta.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="check-icon">✓</span>
+                            <span>Produk 100% Handmade</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="check-icon">✓</span>
+                            <span>Mendukung Pengrajin Lokal</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="check-icon">✓</span>
+                            <span>Bahan Berkualitas Premium</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="check-icon">✓</span>
+                            <span>Desain Eksklusif & Unik</span>
+                        </div>
+                    </div>
+                    <a href="#products" class="btn btn-primary">
+                        <span>Lihat Produk Kami</span>
+                        <span class="btn-icon">🛍️</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">💬 Testimoni</span>
+                <h2 class="section-title">Apa Kata Pelanggan Kami?</h2>
+                <p class="section-subtitle">Ulasan dari para pelanggan setia HandieCraft</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Produknya super cute dan kualitasnya bagus banget! Packagingnya juga lucu, 
+                        cocok buat kado. Bakal repeat order!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩</div>
+                        <div class="author-info">
+                            <h4>Sarah Amelia</h4>
+                            <span>Pembeli Crochet Bunny</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Suka banget sama clay art-nya! Detailnya rapi dan warnanya cantik. 
+                        Fast response juga, recommended seller!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👧</div>
+                        <div class="author-info">
+                            <h4>Rina Putri</h4>
+                            <span>Pembeli Clay Flower Pot</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Bonekanya gemesin banget! Anakku sukaaaa. Pengiriman cepat dan aman, 
+                        sampai rumah dalam kondisi perfect."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍🦰</div>
+                        <div class="author-info">
+                            <h4>Dewi Kartika</h4>
+                            <span>Pembeli Plush Cat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-badge">🎉 Special Offer</div>
+                <h2 class="cta-title">Dapatkan Diskon 10% untuk Pembelian Pertama!</h2>
+                <p class="cta-description">
+                    Daftar sekarang dan dapatkan kode voucher eksklusif untuk pembelian pertama kamu.
+                </p>
+                <div class="cta-form">
+                    <input type="email" placeholder="Masukkan email kamu..." class="cta-input">
+                    <button class="btn btn-primary">
+                        <span>Dapatkan Voucher</span>
+                        <span class="btn-icon">🎁</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">📞 Kontak</span>
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="section-subtitle">Punya pertanyaan? Kami siap membantu!</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">📱</div>
+                        <h3>WhatsApp</h3>
+                        <p>+62 812-3456-7890</p>
+                        <span>Fast Response</span>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3>Email</h3>
+                        <p>hello@handiecraft.id</p>
+                        <span>24/7 Support</span>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>Lokasi</h3>
+                        <p>Jakarta, Indonesia</p>
+                        <span>Online Store</span>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">🕐</div>
+                        <h3>Jam Operasional</h3>
+                        <p>Senin - Minggu</p>
+                        <span>09:00 - 21:00 WIB</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" title="Instagram">📷</a>
+                        <a href="#" class="social-icon" title="TikTok">🎵</a>
+                        <a href="#" class="social-icon" title="Facebook">📘</a>
+                        <a href="#" class="social-icon" title="Twitter">🐦</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">
+                        <span class="logo-icon">🎨</span>
+                        <span class="logo-text">HandieCraft</span>
+                    </a>
+                    <p>Toko handcraft lucu dan unik untuk melengkapi hari-hari spesialmu!</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Menu</h4>
+                        <ul>
+                            <li><a href="#home">Beranda</a></li>
+                            <li><a href="#products">Produk</a></li>
+                            <li><a href="#about">Tentang</a></li>
+                            <li><a href="#contact">Kontak</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Kategori</h4>
+                        <ul>
+                            <li><a href="#">Crochet</a></li>
+                            <li><a href="#">Clay Art</a></li>
+                            <li><a href="#">Aksesoris</a></li>
+                            <li><a href="#">Home Decor</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Bantuan</h4>
+                        <ul>
+                            <li><a href="#">Cara Order</a></li>
+                            <li><a href="#">Pengiriman</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Kebijakan</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HandieCraft. Made with 💕 in Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>
+                <span class="cart-icon">🛒</span>
+                Keranjang Belanja
+            </h3>
+            <button class="cart-close" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded by JavaScript -->
+        </div>
+        <div class="cart-empty" id="cartEmpty">
+            <div class="empty-icon">🛒</div>
+            <p>Keranjang masih kosong</p>
+            <span>Yuk, tambah produk lucu! ✨</span>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-price" id="cartTotal">Rp 0</span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="checkout()">
+                <span>Checkout Sekarang</span>
+                <span class="btn-icon">💳</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message" id="toastMessage">Produk ditambahkan ke keranjang!</span>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
