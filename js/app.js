@@ -1,9 +1,9 @@
 
-// Product Data
+// Product Data - Pixel Art Theme
 const products = [
     {
         id: 1,
-        name: "Crochet Bunny Lucu",
+        name: "CROCHET BUNNY",
         category: "crochet",
         price: 85000,
         originalPrice: 100000,
@@ -14,7 +14,7 @@ const products = [
     },
     {
         id: 2,
-        name: "Clay Flower Pot Mini",
+        name: "CLAY FLOWER POT",
         category: "clay",
         price: 65000,
         originalPrice: null,
@@ -25,7 +25,7 @@ const products = [
     },
     {
         id: 3,
-        name: "Gelang Manik-Manik",
+        name: "BEAD BRACELET",
         category: "accessories",
         price: 35000,
         originalPrice: 45000,
@@ -36,7 +36,7 @@ const products = [
     },
     {
         id: 4,
-        name: "Crochet Strawberry Keychain",
+        name: "STRAWBERRY KEYCHAIN",
         category: "crochet",
         price: 25000,
         originalPrice: null,
@@ -47,7 +47,7 @@ const products = [
     },
     {
         id: 5,
-        name: "Vas Bunga Clay",
+        name: "CLAY FLOWER VASE",
         category: "home",
         price: 120000,
         originalPrice: 150000,
@@ -58,7 +58,7 @@ const products = [
     },
     {
         id: 6,
-        name: "Plush Cat Mini",
+        name: "PLUSH CAT MINI",
         category: "plush",
         price: 95000,
         originalPrice: null,
@@ -69,7 +69,7 @@ const products = [
     },
     {
         id: 7,
-        name: "Crochet Flower Bouquet",
+        name: "CROCHET BOUQUET",
         category: "crochet",
         price: 180000,
         originalPrice: 220000,
@@ -80,7 +80,7 @@ const products = [
     },
     {
         id: 8,
-        name: "Anting Clay Lucu",
+        name: "CLAY EARRINGS",
         category: "accessories",
         price: 45000,
         originalPrice: null,
@@ -91,7 +91,7 @@ const products = [
     },
     {
         id: 9,
-        name: "Dream Catcher Mini",
+        name: "DREAM CATCHER",
         category: "home",
         price: 75000,
         originalPrice: 90000,
@@ -102,7 +102,7 @@ const products = [
     },
     {
         id: 10,
-        name: "Plush Bear Brown",
+        name: "PLUSH BEAR",
         category: "plush",
         price: 145000,
         originalPrice: null,
@@ -113,7 +113,7 @@ const products = [
     },
     {
         id: 11,
-        name: "Crochet Mushroom",
+        name: "CROCHET MUSHROOM",
         category: "crochet",
         price: 55000,
         originalPrice: null,
@@ -124,7 +124,7 @@ const products = [
     },
     {
         id: 12,
-        name: "Kalung Manik Warna",
+        name: "COLOR BEAD NECKLACE",
         category: "accessories",
         price: 55000,
         originalPrice: 70000,
@@ -143,7 +143,7 @@ function formatPrice(price) {
     return 'Rp ' + price.toLocaleString('id-ID');
 }
 
-// Render Products
+// Render Products with Pixel Art Theme
 function renderProducts(filter = 'all') {
     const productsGrid = document.getElementById('productsGrid');
     const filteredProducts = filter === 'all' 
@@ -151,28 +151,24 @@ function renderProducts(filter = 'all') {
         : products.filter(p => p.category === filter);
     
     productsGrid.innerHTML = filteredProducts.map(product => `
-        <div class="product-card" data-category="${product.category}">
+        <div class="pixel-product-card" data-category="${product.category}">
             <div class="product-image">
-                <div class="image-placeholder">
-                    <span class="placeholder-icon">${product.icon}</span>
-                </div>
-                ${product.badge ? `<span class="product-badge ${product.badge}">${product.badge === 'bestseller' ? 'BEST SELLER' : 'NEW'}</span>` : ''}
+                <span style="font-size: 4rem;">${product.icon}</span>
+                ${product.badge ? `<span class="product-badge ${product.badge}">${product.badge === 'bestseller' ? 'BEST' : 'NEW'}</span>` : ''}
             </div>
             <div class="product-info">
-                <span class="product-category">${getCategoryName(product.category)}</span>
+                <span class="product-category">[ ${getCategoryName(product.category).toUpperCase()} ]</span>
                 <h3 class="product-name">${product.name}</h3>
                 <div class="product-price">
                     <span class="price-current">${formatPrice(product.price)}</span>
                     ${product.originalPrice ? `<span class="price-original">${formatPrice(product.originalPrice)}</span>` : ''}
                 </div>
                 <div class="product-rating">
-                    <span class="stars">⭐</span>
-                    <span>${product.rating}</span>
-                    <span class="rating-count">(${product.reviews})</span>
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-count">${product.rating}</span>
                 </div>
                 <button class="add-to-cart" onclick="addToCart(${product.id})">
-                    <span>🛒</span>
-                    <span>Tambah ke Keranjang</span>
+                    <span>[ ADD TO CART ]</span>
                 </button>
             </div>
         </div>
@@ -184,7 +180,7 @@ function getCategoryName(category) {
     const names = {
         'crochet': 'Crochet',
         'clay': 'Clay Art',
-        'accessories': 'Aksesoris',
+        'accessories': 'Accessories',
         'home': 'Home Decor',
         'plush': 'Plush Toys'
     };
@@ -194,7 +190,7 @@ function getCategoryName(category) {
 // Filter Products
 function filterProducts(category) {
     // Update filter buttons
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.pixel-filter-btn').forEach(btn => {
         btn.classList.remove('active');
         if (btn.dataset.filter === category) {
             btn.classList.add('active');
@@ -220,7 +216,10 @@ function addToCart(productId) {
     }
     
     updateCartUI();
-    showToast(`${product.name} ditambahkan ke keranjang!`);
+    showToast(`${product.name} ADDED!`);
+    
+    // Play pixel sound effect (visual feedback)
+    playPixelEffect();
 }
 
 // Remove from Cart
@@ -272,12 +271,12 @@ function updateCartUI() {
                     <div class="cart-item-name">${item.name}</div>
                     <div class="cart-item-price">${formatPrice(item.price)}</div>
                     <div class="cart-item-quantity">
-                        <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
-                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <span style="font-family: 'Press Start 2P', cursive; font-size: 0.6rem;">${item.quantity}</span>
                         <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
                     </div>
                 </div>
-                <button class="cart-item-remove" onclick="removeFromCart(${item.id})">🗑️</button>
+                <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
             </div>
         `).join('');
     }
@@ -295,7 +294,7 @@ function toggleCart() {
 
 // Toggle Mobile Menu
 function toggleMobileMenu() {
-    const navLinks = document.querySelector('.nav-links');
+    const navLinks = document.querySelector('.pixel-nav-links');
     navLinks.classList.toggle('active');
 }
 
@@ -309,34 +308,130 @@ function showToast(message) {
     
     setTimeout(() => {
         toast.classList.remove('show');
-    }, 3000);
+    }, 2500);
+}
+
+// Play Pixel Effect (Visual feedback)
+function playPixelEffect() {
+    // Create floating pixel particles
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+            createPixelParticle();
+        }, i * 100);
+    }
+}
+
+// Create Pixel Particle
+function createPixelParticle() {
+    const particle = document.createElement('div');
+    particle.style.cssText = `
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: #FF6B9D;
+        pointer-events: none;
+        z-index: 9999;
+        left: 50%;
+        top: 50%;
+    `;
+    document.body.appendChild(particle);
+    
+    const angle = Math.random() * Math.PI * 2;
+    const velocity = 5 + Math.random() * 5;
+    let x = 0;
+    let y = 0;
+    let opacity = 1;
+    
+    const animate = () => {
+        x += Math.cos(angle) * velocity;
+        y += Math.sin(angle) * velocity - 2;
+        opacity -= 0.02;
+        
+        particle.style.transform = `translate(${x}px, ${y}px)`;
+        particle.style.opacity = opacity;
+        
+        if (opacity > 0) {
+            requestAnimationFrame(animate);
+        } else {
+            particle.remove();
+        }
+    };
+    
+    requestAnimationFrame(animate);
 }
 
 // Checkout
 function checkout() {
     if (cart.length === 0) {
-        showToast('Keranjang masih kosong!');
+        showToast('INVENTORY EMPTY!');
         return;
     }
     
     const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    showToast(`Checkout berhasil! Total: ${formatPrice(totalPrice)}`);
+    showToast(`CHECKOUT SUCCESS! ${formatPrice(totalPrice)}`);
     
     // Clear cart after checkout
     cart = [];
     updateCartUI();
     toggleCart();
+    
+    // Play success effect
+    for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+            createPixelParticle();
+        }, i * 50);
+    }
+}
+
+// Animate Stats Counter
+function animateStats() {
+    const statNumbers = document.querySelectorAll('.stat-number[data-count]');
+    
+    statNumbers.forEach(stat => {
+        const target = parseInt(stat.dataset.count);
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        
+        const updateCount = () => {
+            current += step;
+            if (current < target) {
+                stat.textContent = Math.floor(current).toString().padStart(3, '0');
+                requestAnimationFrame(updateCount);
+            } else {
+                stat.textContent = target.toString().padStart(3, '0');
+            }
+        };
+        
+        updateCount();
+    });
+}
+
+// Glitch Text Effect
+function addGlitchEffect() {
+    const glitchElements = document.querySelectorAll('.pixel-section-title');
+    
+    glitchElements.forEach(el => {
+        el.addEventListener('mouseenter', function() {
+            this.style.animation = 'glitch 0.3s';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 300);
+        });
+    });
 }
 
 // Initialize
 function init() {
     renderProducts();
     updateCartUI();
+    animateStats();
+    addGlitchEffect();
     
     // Filter button click handlers
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('.pixel-filter-btn').forEach(btn => {
         btn.addEventListener('click', function() {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.pixel-filter-btn').forEach(b => b.classList.remove('active'));
             this.classList.add('active');
             renderProducts(this.dataset.filter);
         });
@@ -354,25 +449,15 @@ function init() {
                 });
                 
                 // Close mobile menu if open
-                document.querySelector('.nav-links').classList.remove('active');
+                document.querySelector('.pixel-nav-links').classList.remove('active');
             }
         });
-    });
-    
-    // Navbar scroll effect
-    window.addEventListener('scroll', function() {
-        const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 50) {
-            navbar.style.boxShadow = '0 4px 20px rgba(255, 143, 163, 0.15)';
-        } else {
-            navbar.style.boxShadow = '0 2px 8px rgba(255, 143, 163, 0.1)';
-        }
     });
     
     // Active nav link on scroll
     window.addEventListener('scroll', function() {
         const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-links a');
+        const navLinks = document.querySelectorAll('.pixel-nav-links a');
         
         let current = '';
         sections.forEach(section => {
@@ -390,6 +475,20 @@ function init() {
             }
         });
     });
+    
+    // Add glitch keyframes
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+    `;
+    document.head.appendChild(style);
 }
 
 // Run initialization when DOM is loaded
